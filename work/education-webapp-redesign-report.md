@@ -41,10 +41,10 @@
 
 | Skill | 상태·실제 경로 | 2026-08-30 실행 내용 |
 |---|---|---|
-| `impeccable` | available — `/Users/kimhongnyeon/.codex/skills/impeccable/SKILL.md` | 컨텍스트 점검과 최종 detector 실행. 결과 `[]` |
-| `ui-ux-pro-max` | available — `/Users/kimhongnyeon/.codex/skills/ui-ux-pro-max/SKILL.md` | 교육용 모바일·키보드·반응형 검색을 참고. 일반 Neumorphism 권고는 기존 교육용 라이트 시스템과 맞지 않아 채택하지 않음 |
-| `redesign-existing-projects` | available — `/Users/kimhongnyeon/.codex/skills/redesign-existing-projects/SKILL.md` | 기존 라우팅·콘텐츠·상태를 보존하는 점진적 리디자인 원칙 적용 |
-| `imagegen` | available — `/Users/kimhongnyeon/.codex/skills/imagegen/SKILL.md` | 자산 교체가 필요하지 않아 실행하지 않음. 관련 안전 기준은 `references/asset-safety.md`를 확인 |
+| `impeccable` | available — `~/.codex/skills/impeccable/SKILL.md` | 컨텍스트 점검과 최종 detector 실행. 결과 `[]` |
+| `ui-ux-pro-max` | available — `~/.codex/skills/ui-ux-pro-max/SKILL.md` | 교육용 모바일·키보드·반응형 검색을 참고. 일반 Neumorphism 권고는 기존 교육용 라이트 시스템과 맞지 않아 채택하지 않음 |
+| `redesign-existing-projects` | available — `~/.codex/skills/redesign-existing-projects/SKILL.md` | 기존 라우팅·콘텐츠·상태를 보존하는 점진적 리디자인 원칙 적용 |
+| `imagegen` | available — `~/.codex/skills/imagegen/SKILL.md` | 자산 교체가 필요하지 않아 실행하지 않음. 관련 안전 기준은 `references/asset-safety.md`를 확인 |
 
 초기 감사 문서의 당시 지원 스킬 미제공 기록은 감사 시점의 환경 기록이며, 이번 구현 시점에는 위 경로의 문서를 실제로 읽고 적용했습니다. 별도의 사람 디자인 승인이나 학습자 승인을 자동 검증 결과로 대신하지 않았습니다.
 
@@ -96,7 +96,7 @@
 | 타입·프로덕션 빌드 | `npm run build` | exit 0, `tsc -b`와 Vite production build 성공 |
 | CSS 소유권 | `npx playwright test tests/e2e/style-ownership.spec.ts --project=chromium --workers=1` | 8 passed |
 | 전체 Chromium E2E | `npx playwright test --project=chromium --workers=1` | 34 passed. 첫 sandbox 실행의 macOS Chromium `MachPortRendezvous` 오류는 환경 lifecycle 문제였으며, 별도 안정 preview에서 재실행해 34/34 확인 |
-| 리디자인 detector | `node /Users/kimhongnyeon/.codex/skills/impeccable/scripts/detect.mjs --json ...변경 UI/CSS 파일` | exit 0, 결과 `[]` |
+| 리디자인 detector | `node ~/.codex/skills/impeccable/scripts/detect.mjs --json ...변경 UI/CSS 파일` | exit 0, 결과 `[]` |
 | 수평·확대·모션 수동 스크립트 | production preview에서 `/private/tmp/wmc-final-responsive-audit.mjs` 실행 | 320/375/768/1280px 모두 `scrollWidth === clientWidth`, 200%에서도 가로 넘침 없음, reduced-motion 애니메이션 `none` |
 
 전체 Chromium E2E에는 core·extension·all learner flow, 오답 회복, 키보드 흐름, axe·DOM 의미 구조, 개인정보·텍스트 전용, print, motion, responsive가 포함됩니다. `tests/e2e`는 현재 구성된 34개 테스트를 사용했으며, VoiceOver 실제 음성 검증은 실행하지 않았습니다.
